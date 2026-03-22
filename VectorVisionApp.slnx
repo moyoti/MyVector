@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VectorVisionApp/VectorVisionApp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VectorVisionApp.Tests/VectorVisionApp.Tests.csproj" />
+  </Folder>
+</Solution>

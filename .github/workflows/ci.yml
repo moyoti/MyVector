@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '6.0'
+    
+    - name: Restore
+      run: dotnet restore VectorVisionApp.slnx
+    
+    - name: Build
+      run: dotnet build VectorVisionApp.slnx --no-restore
+    
+    - name: Test
+      run: dotnet test VectorVisionApp.slnx --no-build --verbosity normal --collect-coverage
+      if: success() || failure()
+    
+    - name: Upload Coverage
+      uses: codecov/codecov-action@v4
+      if: success()
+      with:
+        files: ./tests/VectorVisionApp.Tests/coverage.cobertura.xml
+        flags: unittests
+        name: codecov-umbrella
+        fail_ci_if_error: false
+        verbose: true
